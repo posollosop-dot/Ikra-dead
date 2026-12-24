@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Аина · Воронеж — красная икра форели и ритуальные услуги</title>
 <meta name="description" content="Красная икра форели 1 сорт — 9 000 ₽/кг (Воронеж). Подъём рыбы завтра, готова к 18:00. Ритуальные услуги: организация похорон под ключ, гробы, катафалк, документы, венки, поминальные обеды.">
+<meta name="theme-color" content="#C9330F">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Аина">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--radius:20px}
@@ -474,6 +481,17 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--mut);line-he
         3) Готово: каждая заявка с сайта будет прилетать пушем мгновенно, даже когда сайт закрыт. Телефон Аины — тот же, где приложение.
       </div>
       <button class="mini-btn" id="opTestTg" type="button">✈️ Отправить тест в Telegram</button>
+      <label class="fl">🔔 Web Push — пуш на главный экран (без приложений)</label>
+      <input class="inp" id="opVapid" placeholder="Публичный VAPID ключ" autocomplete="off">
+      <p class="note lft" id="wpStatus" style="margin-top:8px"></p>
+      <button class="mini-btn" id="wpToggle" type="button">🔔 Включить пуш на этом телефоне</button>
+      <button class="mini-btn" id="wpTest" type="button">🔔 Тест пуша на мои устройства</button>
+      <div class="hint-box">
+        <b>Как включить (как обычные пуши приложений):</b><br>
+        1) Откройте сайт на телефоне Аины и добавьте его на главный экран: Android — Chrome предложит сам (или меню «⋮ → Добавить на главный экран»); iPhone — Safari → «Поделиться» → «На экран „Домой“» (iOS 16.4+).<br>
+        2) Откройте сайт с иконки на главном экране → войдите в кабинет → кнопка «Включить пуш на этом телефоне» → разрешите уведомления.<br>
+        3) Готово: каждая заявка будет приходить уведомлением. Никаких приложений ставить не нужно.
+      </div>
       <label class="fl">Публичный телефон / WhatsApp на сайте</label>
       <input class="inp" id="opPhone" type="tel" placeholder="79001234567">
       <label class="fl">Публичный Telegram на сайте</label>
@@ -508,6 +526,7 @@ var DEF = {
   tgChat: "",
   webhook: "",
   ntfyTopic: "",
+  vapidPublic: "BLYu0jkVU2vLo0AZS-Iu37qrv5IcqXl_aQmVMmF4lkglpp9_MiwYhHT1mf6s9oqqJsDNiZluHmRubGQ4dFfJz6I",
   ownerHash: "",
   ownerSalt: "",
   orders: [],
@@ -608,6 +627,12 @@ function deliverLead(o){
     var title = o.type==="caviar" ? "🍣 Заявка — икра" : "🕊️ Заявка — ритуальные услуги";
     var tags = o.type==="caviar" ? ["fish"] : ["dove"];
     jobs.push(sendNtfy(title, leadTextPlain(o), tags).then(function(ok){ if(ok) o.delivered.push("ntfy"); }));
+  }
+  if(S.vapidPublic){
+    var wpTitle = o.type==="caviar" ? "🍣 Заявка — икра" : "🕊️ Заявка — ритуальные услуги";
+    jobs.push(fetch("/api/push-send", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({title:wpTitle, body:leadTextPlain(o), url:"/"})})
+      .then(function(r){ return r.ok ? r.json().catch(function(){ return {}; }) : null; })
+      .then(function(j){ if(j && j.ok && j.sent > 0) o.delivered.push("webpush"); }).catch(function(){}));
   }
   if(jobs.length) return Promise.all(jobs).then(function(){ save(); renderOrders(); });
   return Promise.resolve();
@@ -823,6 +848,8 @@ function renderOwnerEditors(){
   document.getElementById("opTgChat").value = S.tgChat || "";
   document.getElementById("opWebhook").value = S.webhook || "";
   document.getElementById("opNtfyTopic").value = S.ntfyTopic || "";
+  document.getElementById("opVapid").value = S.vapidPublic || "";
+  renderWpStatus();
   document.getElementById("opPhone").value = S.phone || "";
   document.getElementById("opTg").value = S.tg || "";
   renderProdEditors();
@@ -958,6 +985,7 @@ document.getElementById("opTestTg").addEventListener("click", function(){
   }).catch(function(){ toast("Нет сети или неверный токен", true); });
 });
 bindField(document.getElementById("opNtfyTopic"), function(e){ S.ntfyTopic = e.target.value.trim(); save(); });
+bindField(document.getElementById("opVapid"), function(e){ S.vapidPublic = e.target.value.trim(); save(); });
 document.getElementById("opGenTopic").addEventListener("click", function(){
   S.ntfyTopic = "aina-" + randHex(4);
   document.getElementById("opNtfyTopic").value = S.ntfyTopic;
@@ -973,11 +1001,66 @@ document.getElementById("opTestPush").addEventListener("click", function(){
   });
 });
 
+/* ---------- Web Push (PWA + VAPID) ---------- */
+function urlB64ToUint8Array(base64String){
+  var padding = "=".repeat((4 - base64String.length % 4) % 4);
+  var base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+  var raw = atob(base64);
+  var out = new Uint8Array(raw.length);
+  for(var i=0;i<raw.length;i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+function wpSupported(){ return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window); }
+async function renderWpStatus(){
+  var el = document.getElementById("wpStatus");
+  var btn = document.getElementById("wpToggle");
+  if(!el) return;
+  if(!wpSupported()){ el.textContent = "⚠️ Этот браузер не поддерживает Web Push. На iPhone нужен iOS 16.4+ и сайт, добавленный на главный экран."; if(btn) btn.disabled = true; return; }
+  try{
+    var reg = await navigator.serviceWorker.getRegistration();
+    var sub = reg ? await reg.pushManager.getSubscription() : null;
+    el.textContent = sub ? "✅ Пуш на этом устройстве ВКЛЮЧЁН — заявки будут прилетать уведомлениями." : "🔕 Пуш на этом устройстве выключен.";
+    if(btn){ btn.disabled = false; btn.textContent = sub ? "🔕 Выключить пуш на этом устройстве" : "🔔 Включить пуш на этом телефоне"; }
+  }catch(e){ el.textContent = "Не удалось проверить статус пуша."; }
+}
+document.getElementById("wpToggle").addEventListener("click", async function(){
+  if(!wpSupported()){ toast("Браузер не поддерживает пуш", true); return; }
+  var pub = (S.vapidPublic || "").trim();
+  if(!pub){ toast("Сначала укажите публичный VAPID ключ", true); return; }
+  try{
+    var reg = await navigator.serviceWorker.register("/sw.js");
+    await navigator.serviceWorker.ready;
+    var existing = await reg.pushManager.getSubscription();
+    if(existing){
+      await fetch("/api/push-subscribe", {method:"DELETE", headers:{"Content-Type":"application/json"}, body:JSON.stringify({endpoint:existing.endpoint})}).catch(function(){});
+      await existing.unsubscribe();
+      toast("🔕 Пуш на этом устройстве выключен");
+      renderWpStatus();
+      return;
+    }
+    var perm = await Notification.requestPermission();
+    if(perm !== "granted"){ toast("Разрешение на уведомления не выдано", true); return; }
+    var sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:urlB64ToUint8Array(pub)});
+    var r = await fetch("/api/push-subscribe", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({subscription:sub})});
+    if(!r.ok){ var t = await r.text(); throw new Error("сервер подписок: HTTP " + r.status + " " + t); }
+    toast("🔔 Пуш включён на этом устройстве!");
+    renderWpStatus();
+  }catch(e){ toast("Не удалось включить пуш: " + (e && e.message ? e.message : e), true); }
+});
+document.getElementById("wpTest").addEventListener("click", async function(){
+  try{
+    var r = await fetch("/api/push-send", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({title:"🔔 Тест пуша — кабинет Аины", body:"Всё работает: заявки с сайта будут прилетать сюда мгновенно.", url:"/"})});
+    var j = await r.json().catch(function(){ return {}; });
+    if(r.ok && j.ok) toast("🔔 Тест-пуш отправлен на устройства: " + (j.sent || 0));
+    else toast("Сервер пуша не ответил (" + r.status + " " + (j.error || "") + ") — проверьте настройки на Vercel", true);
+  }catch(e){ toast("Ошибка сети при тест-пуше", true); }
+});
+
 /* ---------- orders ---------- */
 function stBadge(st){ return st==="done" ? '<span class="badge st-done">Готово</span>' : (st==="work" ? '<span class="badge st-work">В работе</span>' : '<span class="badge st-new">Новая</span>'); }
 function dlvBadges(o){
   var out = "";
-  (o.delivered||[]).forEach(function(d){ out += ' <span class="badge dlv">' + (d==="telegram" ? "✈️ Telegram" : (d==="ntfy" ? "📲 Push" : "🔗 Webhook")) + '</span>'; });
+  (o.delivered||[]).forEach(function(d){ out += ' <span class="badge dlv">' + (d==="telegram" ? "✈️ Telegram" : (d==="ntfy" ? "📲 Push" : (d==="webpush" ? "🔔 Пуш" : "🔗 Webhook"))) + '</span>'; });
   if(!(o.delivered && o.delivered.length)) out = ' <span class="badge nodlv">только в браузере</span>';
   return out;
 }
@@ -1090,6 +1173,7 @@ renderServices();
 renderContacts();
 renderOrdersCount();
 applyMode("caviar");
+if(wpSupported()){ navigator.serviceWorker.register("/sw.js").catch(function(){}); }
 setTimeout(function(){ document.getElementById("splash").classList.add("hide"); }, 1100);
 </script>
 </body>
