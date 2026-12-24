@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Аина · Воронеж — красная икра форели и ритуальные услуги</title>
+<meta name="description" content="Красная икра форели 1 сорт — 9 000 ₽/кг (Воронеж). Подъём рыбы завтра, готова к 18:00. Ритуальные услуги: организация похорон под ключ, гробы, катафалк, документы, венки, поминальные обеды.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--radius:20px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;transition:background .4s ease,color .4s ease}
+body[data-mode="caviar"]{--bg:#FFF6EE;--card:#FFFFFF;--ink:#2B1608;--mut:#95755C;--acc:#DE3A16;--acc2:#FF8A3D;--soft:#FFE9DA;--line:#F4DFCE;--btnink:#fff;--headbg:rgba(255,246,238,.9)}
+body[data-mode="ritual"]{--bg:#0D1015;--card:#171C25;--ink:#E9ECF3;--mut:#98A2B8;--acc:#C9A227;--acc2:#E7CB6B;--soft:#212836;--line:#2A3245;--btnink:#141310;--headbg:rgba(13,16,21,.88)}
+body{background:var(--bg);color:var(--ink)}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;border:0}
+input,select,textarea{font-family:inherit}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px 90px}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:50;background:var(--headbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-in{max-width:1020px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-badge{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.logo-badge svg{width:30px;height:30px}
+.logo-t{line-height:1.1}
+.logo-t b{font-size:16px;letter-spacing:.04em;display:block}
+.logo-t span{font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.head-spacer{flex:1}
+.role-chip{display:none;align-items:center;gap:6px;font-size:12px;font-weight:700;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 12px}
+.role-chip button{background:none;font-size:12px;font-weight:800;color:var(--acc);padding:0}
+body[data-role="owner"] .role-chip{display:inline-flex}
+
+/* ===== THE mode toggle button: coffin <-> caviar ===== */
+#modeToggle{display:flex;align-items:center;gap:9px;border-radius:99px;padding:8px 16px 8px 10px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#3A2A1A,#5B4426);box-shadow:0 8px 20px rgba(60,40,10,.28);transition:.25s;flex:none}
+#modeToggle:active{transform:scale(.96)}
+#modeToggle svg{width:30px;height:30px;flex:none}
+body[data-mode="ritual"] #modeToggle{background:linear-gradient(135deg,#DE3A16,#FF8A3D);box-shadow:0 8px 20px rgba(222,58,22,.35)}
+#modeToggle .mt-sub{display:block;font-size:10px;font-weight:600;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+
+/* ===== hero ===== */
+.hero{border-radius:28px;margin-top:18px;padding:26px 22px;position:relative;overflow:hidden;color:#fff}
+.hero-cav{background:linear-gradient(130deg,#7A1408,#C9330F 45%,#F06423 80%,#FF9A3D)}
+.hero-rit{background:linear-gradient(135deg,#141A26,#232B3D 60%,#39445F)}
+.hero h1{font-size:clamp(24px,4.6vw,38px);line-height:1.12;font-weight:900;letter-spacing:-.01em;max-width:560px;position:relative;z-index:2}
+.hero p{margin-top:10px;font-size:15px;opacity:.92;max-width:520px;position:relative;z-index:2;line-height:1.45}
+.hero .price-line{margin-top:16px;display:flex;align-items:baseline;gap:10px;position:relative;z-index:2;flex-wrap:wrap}
+.hero .price{font-size:30px;font-weight:900}
+.hero .price-note{font-size:13px;opacity:.85}
+.hero-art{position:absolute;right:-10px;bottom:-14px;width:min(300px,52vw);opacity:.95;z-index:1;pointer-events:none}
+body[data-mode="caviar"] .hero-art-rit{display:none}
+body[data-mode="ritual"] .hero-art-cav{display:none}
+.stock-badge{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;position:relative;z-index:2}
+.stock-badge i{width:9px;height:9px;border-radius:50%;background:#7CFC9A;display:block;box-shadow:0 0 10px #7CFC9A}
+.stock-badge.wait i{background:#FFD166;box-shadow:0 0 10px #FFD166}
+
+/* ===== cards / forms ===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 10px 30px rgba(30,20,10,.06)}
+.card h2{font-size:19px;font-weight:850;margin-bottom:6px}
+.card .sub{font-size:13.5px;color:var(--mut);line-height:1.5}
+.facts{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.facts li{display:flex;gap:10px;font-size:14px;line-height:1.45;align-items:flex-start}
+.facts li>b{flex:none;width:26px;height:26px;border-radius:9px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:13px}
+label.fl{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:var(--ink)}
+.inp{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:15px;outline:none;transition:.2s}
+.inp:focus{border-color:var(--acc)}
+textarea.inp{resize:vertical;min-height:64px}
+.qty-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.qty{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 14px;font-size:14px;font-weight:750;transition:.15s}
+.qty.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--btnink);border-color:transparent}
+.total-line{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:var(--soft);border-radius:14px;padding:12px 16px;font-size:14px}
+.total-line b{font-size:19px}
+.cta{width:100%;margin-top:14px;border-radius:16px;padding:16px;font-size:16px;font-weight:850;color:var(--btnink);background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 24px rgba(0,0,0,.18);transition:.15s}
+.cta:active{transform:scale(.98)}
+.cta-rit{background:linear-gradient(135deg,#C9A227,#E7CB6B);color:#1B1608}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.5;text-align:center}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.svc .ic{font-size:26px;width:52px;height:52px;border-radius:15px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.svc h3{font-size:16px;font-weight:800;line-height:1.25}
+.svc p{font-size:13px;color:var(--mut);line-height:1.5;margin-top:6px}
+.svc button{margin-top:12px;background:none;border:1.5px solid var(--acc);color:var(--acc2);border-radius:99px;padding:8px 16px;font-size:13px;font-weight:800}
+.svc button:active{transform:scale(.96)}
+
+/* contacts */
+.contacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cbtn{flex:1;min-width:150px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:16px;padding:14px;font-weight:850;font-size:15px;text-decoration:none;color:#fff}
+.cbtn.wa{background:linear-gradient(135deg,#1FA855,#25D366)}
+.cbtn.tg{background:linear-gradient(135deg,#1B7FD4,#37AEE2)}
+.cbtn.call{background:linear-gradient(135deg,#C9A227,#E7CB6B);color:#1B1608}
+body[data-mode="caviar"] .cbtn.call{background:linear-gradient(135deg,#DE3A16,#FF8A3D);color:#fff}
+
+/* cross-mode CTA */
+.cross{margin-top:26px;border-radius:22px;padding:20px;display:flex;align-items:center;gap:16px;background:var(--card);border:1.5px dashed var(--line);flex-wrap:wrap}
+.cross svg{width:52px;height:52px;flex:none}
+.cross .t{flex:1;min-width:200px}
+.cross .t b{font-size:16px;display:block}
+.cross .t span{font-size:13px;color:var(--mut)}
+.cross button{border-radius:99px;padding:12px 20px;font-weight:850;font-size:14.5px;color:#fff;background:linear-gradient(135deg,#3A2A1A,#5B4426)}
+body[data-mode="ritual"] .cross button{background:linear-gradient(135deg,#DE3A16,#FF8A3D)}
+
+/* owner panel */
+#ownerPanel{display:none;margin-top:26px}
+body[data-role="owner"] #ownerPanel{display:block}
+body[data-role="owner"] .owner-only-hide{display:none}
+.op-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.op-grid{grid-template-columns:1fr}}
+.order{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;background:var(--bg)}
+.order .oh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:850;border-radius:99px;padding:4px 10px;color:#fff}
+.badge.cav{background:linear-gradient(135deg,#DE3A16,#FF8A3D)}
+.badge.rit{background:linear-gradient(135deg,#8A6D1F,#C9A227)}
+.badge.st-new{background:#DE3A16}.badge.st-work{background:#E8A020}.badge.st-done{background:#1FA855}
+.order .del{margin-left:auto;background:none;color:var(--mut);font-size:16px;padding:4px 8px}
+.order p{font-size:13.5px;line-height:1.5;margin-top:6px;color:var(--ink)}
+.order .meta{font-size:12px;color:var(--mut)}
+.order select{margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;background:var(--card);color:var(--ink)}
+.svc-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;background:var(--bg);font-size:14px}
+.svc-row button{margin-left:auto;background:none;color:#DE3A16;font-size:17px;padding:2px 6px}
+.mini-btn{background:var(--soft);border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 16px;font-weight:800;font-size:14px;margin-top:12px}
+.mini-btn:active{transform:scale(.97)}
+
+/* entry overlay */
+#entry{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#160D08,#2A1408 55%,#171C25);display:flex;align-items:center;justify-content:center;padding:20px}
+#entry.hide{display:none}
+.entry-card{max-width:440px;width:100%;text-align:center;color:#fff}
+.entry-card .big-roe{width:150px;margin:0 auto 6px}
+.entry-card h1{font-size:26px;font-weight:900;line-height:1.2}
+.entry-card p{opacity:.8;font-size:14px;margin-top:8px;line-height:1.5}
+.entry-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.ebtn{border-radius:20px;padding:18px 14px;text-align:center;color:#fff;font-weight:800;font-size:15px;line-height:1.3;transition:.15s}
+.ebtn:active{transform:scale(.97)}
+.ebtn svg{width:56px;height:56px;display:block;margin:0 auto 8px}
+.ebtn.cav{background:linear-gradient(150deg,#C9330F,#F06423)}
+.ebtn.rit{background:linear-gradient(150deg,#232B3D,#39445F);border:1px solid rgba(255,255,255,.18)}
+.entry-owner{margin-top:16px;background:none;color:rgba(255,255,255,.75);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:200;background:#160D08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;transition:opacity .5s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash svg{width:120px}
+#splash .s-t{font-weight:900;letter-spacing:.14em;font-size:15px}
+#splash .s-bar{width:130px;height:4px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+#splash .s-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#DE3A16,#FF8A3D);border-radius:99px;animation:sw 1s infinite ease-in-out}
+@keyframes sw{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);z-index:300;background:#1DC468;color:#fff;font-weight:800;font-size:15px;border-radius:99px;padding:14px 24px;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+
+footer{margin-top:34px;text-align:center;font-size:12px;color:var(--mut);line-height:1.6}
+.hidden{display:none!important}
+@media(max-width:560px){.logo-t span{display:none}.logo-t b{font-size:14px}#modeToggle{padding:7px 12px 7px 8px;font-size:13px}}
+</style>
+</head>
+<body data-mode="caviar" data-role="client">
+
+<!-- ===== SVG symbols: caviar mound & coffin ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="roeGrad" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#FFB37A"/><stop offset="45%" stop-color="#FF7A33"/>
+      <stop offset="80%" stop-color="#E8401A"/><stop offset="100%" stop-color="#C22A0C"/>
+    </radialGradient>
+    <linearGradient id="coffinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B4E2E"/><stop offset="55%" stop-color="#4A3319"/><stop offset="100%" stop-color="#2E1F0E"/>
+    </linearGradient>
+  </defs>
+  <symbol id="ico-roe" viewBox="0 0 64 52">
+    <ellipse cx="32" cy="46" rx="29" ry="5" fill="rgba(0,0,0,.18)"/>
+    <g fill="url(#roeGrad)" stroke="rgba(120,20,0,.35)" stroke-width="1">
+      <circle cx="11" cy="38" r="8"/><circle cx="23" cy="40" r="8.5"/><circle cx="36" cy="40" r="8.5"/><circle cx="48" cy="38" r="8"/>
+      <circle cx="17" cy="29" r="8"/><circle cx="29" cy="28" r="8.5"/><circle cx="41" cy="29" r="8"/>
+      <circle cx="23" cy="20" r="7.5"/><circle cx="35" cy="20" r="7.5"/>
+      <circle cx="29" cy="12" r="7"/>
+    </g>
+    <g fill="#fff" opacity=".85">
+      <circle cx="20" cy="36" r="2"/><circle cx="33" cy="37" r="2.2"/><circle cx="26" cy="25" r="2"/><circle cx="39" cy="26" r="1.8"/><circle cx="27" cy="9.5" r="1.8"/><circle cx="32" cy="17" r="1.6"/>
+    </g>
+  </symbol>
+  <symbol id="ico-coffin" viewBox="0 0 48 64">
+    <path d="M16 3 H32 L41 20 L35 61 H13 L7 20 Z" fill="url(#coffinGrad)" stroke="#1D1307" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16 3 H32 L41 20 L35 61 H13 L7 20 Z" fill="none" stroke="rgba(231,203,107,.35)" stroke-width="1" transform="translate(0,0) scale(0.92) translate(1.9,2.6)"/>
+    <g stroke="#E7CB6B" stroke-width="3" stroke-linecap="round">
+      <path d="M24 13 V33"/><path d="M16.5 21 H31.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ===== splash ===== -->
+<div id="splash">
+  <svg><use href="#ico-roe"/></svg>
+  <div class="s-t">АИНА · ВОРОНЕЖ</div>
+  <div class="s-bar"><i></i></div>
+</div>
+
+<!-- ===== entry / role picker ===== -->
+<div id="entry">
+  <div class="entry-card">
+    <svg class="big-roe"><use href="#ico-roe"/></svg>
+    <h1>Красная икра и ритуальные услуги</h1>
+    <p>Воронеж · семейное дело Аины и её брата.<br>Кому зайдём сначала?</p>
+    <div class="entry-btns">
+      <button class="ebtn cav" id="enterCav">
+        <svg><use href="#ico-roe"/></svg>
+        Красная икра<br>форели
+      </button>
+      <button class="ebtn rit" id="enterRit">
+        <svg><use href="#ico-coffin"/></svg>
+        Ритуальные<br>услуги
+      </button>
+    </div>
+    <button class="entry-owner" id="enterOwner">Я владелец — кабинет Аины</button>
+  </div>
+</div>
+
+<!-- ===== header ===== -->
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-badge"><svg><use href="#ico-roe"/></svg></div>
+      <div class="logo-t"><b>АИНА · ВОРОНЕЖ</b><span>икра · ритуальные услуги</span></div>
+    </div>
+    <div class="head-spacer"></div>
+    <span class="role-chip">👑 Владелец <button id="exitOwner" title="Выйти из кабинета владельца">выйти</button></span>
+    <button id="modeToggle" title="Сменить раздел">
+      <svg id="modeToggleIcon"><use href="#ico-coffin"/></svg>
+      <span><span id="modeToggleLabel">Ритуальные услуги</span><span class="mt-sub" id="modeToggleSub">нажать · сменить раздел</span></span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= CAVIAR MODE ================= -->
+  <section id="modeCaviar">
+    <div class="hero hero-cav">
+      <svg class="hero-art hero-art-cav"><use href="#ico-roe"/></svg>
+      <h1>Красная икра форели</h1>
+      <p>Завтра — подъём рыбы. Икра будет готова к 18:00. Оставьте заявку сейчас — сообщим точный остаток в килограммах, когда рыба выйдет на берег.</p>
+      <div class="price-line">
+        <span class="price" id="heroPrice">9 000 ₽</span>
+        <span class="price-note">за 1 кг · 1 сорт · цена без доставки</span>
+      </div>
+      <div class="stock-badge wait" id="stockBadge"><i></i><span id="stockText">Остаток уточняется — завтра к 18:00</span></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Об икре</h2>
+        <p class="sub">Свежий улов форели. Икра отбирается вручную, фасуется в специальную упаковку, которая сохраняет качество во время доставки.</p>
+        <ul class="facts">
+          <li><b>🐟</b><span><b>1 сорт, форель.</b> Красная икра высших кондиций — 9 000 ₽ за килограмм.</span></li>
+          <li><b>🧊</b><span><b>Хранение до 40 дней</b> в морозильной камере — качество 1 сорта сохраняется.</span></li>
+          <li><b>📦</b><span><b>Специальная упаковка</b> для доставки: икра доедет свежей, как из-под рыбы.</span></li>
+          <li><b>🤝</b><span><b>Семейное дело:</b> икрой занимаемся с братом в Воронеже.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Заказать икру</h2>
+        <p class="sub">Выберите объём — Аина подтвердит заявку и остаток по телефону.</p>
+        <label class="fl">Объём</label>
+        <div class="qty-row" id="qtyRow">
+          <button type="button" class="qty" data-kg="0.25">250 г</button>
+          <button type="button" class="qty" data-kg="0.5">500 г</button>
+          <button type="button" class="qty on" data-kg="1">1 кг</button>
+          <button type="button" class="qty" data-kg="2">2 кг</button>
+          <button type="button" class="qty" data-kg="3">3 кг</button>
+          <button type="button" class="qty" data-kg="5">5 кг</button>
+        </div>
+        <div class="total-line"><span>Итого за икру <span style="color:var(--mut)">(без доставки)</span></span><b id="totalPrice">9 000 ₽</b></div>
+        <form id="cavForm">
+          <label class="fl" for="cavName">Ваше имя</label>
+          <input class="inp" id="cavName" placeholder="Как к вам обращаться" autocomplete="name">
+          <label class="fl" for="cavPhone">Телефон</label>
+          <input class="inp" id="cavPhone" placeholder="+7 ___ ___-__-__" autocomplete="tel" inputmode="tel">
+          <label class="fl" for="cavComment">Комментарий <span style="color:var(--mut);font-weight:500">(адрес, удобное время)</span></label>
+          <textarea class="inp" id="cavComment" placeholder="Например: Воронеж, самовывоз завтра вечером"></textarea>
+          <button class="cta" type="submit" id="cavSubmit">Оставить заявку на завтра к 18:00</button>
+          <p class="note">Аина перезвонит, подтвердит остаток в кг и договорится о доставке.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="cross">
+      <svg><use href="#ico-coffin"/></svg>
+      <div class="t"><b>Нужны ритуальные услуги?</b><span>Тоже помогаем нашей семье — похороны под ключ, бережно и без суеты.</span></div>
+      <button id="crossToRit">⚰️ К ритуальным услугам</button>
+    </div>
+  </section>
+
+  <!-- ================= RITUAL MODE ================= -->
+  <section id="modeRitual" class="hidden">
+    <div class="hero hero-rit">
+      <svg class="hero-art hero-art-rit" style="width:130px;right:8px;bottom:6px"><use href="#ico-coffin"/></svg>
+      <h1>Ритуальные услуги<br>в Воронеже</h1>
+      <p>Возьмём на себя организацию прощания — документы, зал, транспорт, поминальную трапезу. Вы останетесь рядом с близкими.</p>
+      <div class="stock-badge"><i></i><span>На связи ежедневно · Воронеж и область</span></div>
+    </div>
+
+    <div class="svc-grid" id="svcGrid"></div>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="card">
+        <h2>Оставить заявку</h2>
+        <p class="sub">Аина перезвонит в ближайшее время и всё подробно обсудит.</p>
+        <form id="ritForm">
+          <label class="fl" for="ritService">Какая услуга нужна</label>
+          <select class="inp" id="ritService"></select>
+          <label class="fl" for="ritName">Ваше имя</label>
+          <input class="inp" id="ritName" placeholder="Как к вам обращаться" autocomplete="name">
+          <label class="fl" for="ritPhone">Телефон</label>
+          <input class="inp" id="ritPhone" placeholder="+7 ___ ___-__-__" autocomplete="tel" inputmode="tel">
+          <label class="fl" for="ritComment">Комментарий <span style="color:var(--mut);font-weight:500">(дата, место, детали)</span></label>
+          <textarea class="inp" id="ritComment" placeholder="Расскажите одной фразой, чем помочь"></textarea>
+          <button class="cta cta-rit" type="submit">Отправить заявку Аине</button>
+          <p class="note">Или позвоните / напишите напрямую — контакты ниже.</p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Что важно знать</h2>
+        <ul class="facts">
+          <li><b>🕊️</b><span><b>Семейный подход.</b> Ритуальными услугами занимается наша семья — с уважением и без навязывания.</span></li>
+          <li><b>📄</b><span><b>Документы под контролем:</b> морг, ЗАГС, разрешение на захоронение или кремацию.</span></li>
+          <li><b>🚐</b><span><b>Транспорт и сопровождение</b> — от дома до зала прощания и кладбища.</span></li>
+          <li><b>💬</b><span><b>Честные цены.</b> Смету озвучим сразу по телефону — никаких «сюрпризов» в день похорон.</span></li>
+        </ul>
+        <div class="contacts" id="ritContacts"></div>
+      </div>
+    </div>
+
+    <div class="cross">
+      <svg><use href="#ico-roe"/></svg>
+      <div class="t"><b>Красная икра форели — 9 000 ₽/кг</b><span>Свежий подъём рыбы завтра к 18:00. 1 сорт, хранение в морозилке до 40 дней.</span></div>
+      <button id="crossToCav">🍣 К красной икре</button>
+    </div>
+  </section>
+
+  <!-- ================= OWNER PANEL ================= -->
+  <section id="ownerPanel">
+    <div class="op-grid">
+      <div class="card">
+        <h2>⚙️ Настройки витрины</h2>
+        <label class="fl">Цена красной икры, ₽ за 1 кг</label>
+        <input class="inp" id="opPrice" type="number" min="0" step="100">
+        <label class="fl">Остаток икры, кг <span style="color:var(--mut);font-weight:500">(пусто = «уточняется»)</span></label>
+        <input class="inp" id="opStock" type="number" min="0" step="0.25" placeholder="например: 14">
+        <label class="fl">Телефон / WhatsApp <span style="color:var(--mut);font-weight:500">(только цифры, с кодом страны)</span></label>
+        <input class="inp" id="opPhone" type="tel" placeholder="79001234567">
+        <label class="fl">Telegram <span style="color:var(--mut);font-weight:500">(@username)</span></label>
+        <input class="inp" id="opTg" placeholder="@aina_voronezh">
+        <button class="mini-btn" id="opSave">Сохранить настройки</button>
+        <p class="note" style="text-align:left">Настройки и заявки хранятся в браузере этого устройства (демо-МВП). Для продакшна позже подключим сервер.</p>
+      </div>
+
+      <div class="card">
+        <h2>🕊️ Ритуальные услуги</h2>
+        <div id="opSvcList"></div>
+        <label class="fl">Новая услуга — название</label>
+        <input class="inp" id="opSvcName" placeholder="Например: Уход за могилой">
+        <label class="fl">Описание</label>
+        <input class="inp" id="opSvcDesc" placeholder="Коротко о чём услуга">
+        <label class="fl">Иконка (эмодзи)</label>
+        <input class="inp" id="opSvcIcon" placeholder="🌸" maxlength="4">
+        <button class="mini-btn" id="opSvcAdd">+ Добавить услугу</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>📥 Заявки клиентов <span id="ordersCount" style="color:var(--mut);font-size:14px"></span></h2>
+      <div id="ordersList"></div>
+    </div>
+  </section>
+
+  <footer id="siteFooter"></footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+var KEY = "aina_vrn_v1";
+var DEF = {
+  price: 9000,
+  stockKg: null,
+  phone: "79000000000",
+  tg: "",
+  orders: [],
+  services: [
+    {icon:"🕊️", name:"Организация похорон «под ключ»", desc:"От первого звонка до поминальной трапезы: берём на себя всю организацию."},
+    {icon:"⚰️", name:"Гробы и принадлежности", desc:"Широкий выбор гробов и ритуальных принадлежностей, бережная доставка к залу прощания."},
+    {icon:"🚐", name:"Катафалк и транспорт", desc:"Перевозка и сопровождение близких — от дома к залу прощания и на кладбище."},
+    {icon:"📄", name:"Оформление документов", desc:"Свидетельство о смерти, разрешения, координация с моргом, ЗАГСом и кладбищем."},
+    {icon:"🌸", name:"Венки и цветы", desc:"Траурные венки, корзины и букеты к прощанию и дню похорон."},
+    {icon:"🕯️", name:"Зал прощания и отпевание", desc:"Организация церемонии прощания, музыкальное сопровождение, фотосъёмка."},
+    {icon:"🔥", name:"Кремация", desc:"Организация кремации, сопровождение и выдача урны с прахом близким."},
+    {icon:"🍽️", name:"Поминальные обеды", desc:"Меню и проведение поминальной трапезы с учётом традиций семьи."},
+    {icon:"🪦", name:"Уход за могилой", desc:"Уборка, живые цветы, благоустройство. Поможем и с памятником."}
+  ]
+};
+var S = load();
+var ui = {mode:"caviar", role:"client", kg:1};
+
+function load(){ try{ var raw = localStorage.getItem(KEY); if(raw){ var p = JSON.parse(raw); for(var k in DEF){ if(!(k in p)) p[k]=DEF[k]; } return p; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmt(n){ return Number(n).toLocaleString("ru-RU"); }
+function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove("show");},3200); }
+
+/* ---------- mode ---------- */
+function applyMode(m){
+  ui.mode = m;
+  document.body.setAttribute("data-mode", m);
+  document.getElementById("modeCaviar").classList.toggle("hidden", m!=="caviar");
+  document.getElementById("modeRitual").classList.toggle("hidden", m!=="ritual");
+  var icon = document.getElementById("modeToggleIcon");
+  var label = document.getElementById("modeToggleLabel");
+  if(m==="caviar"){ /* in caviar mode -> show COFFIN button (to ritual) */
+    icon.innerHTML = '<use href="#ico-coffin"/>';
+    label.textContent = "Ритуальные услуги";
+  } else { /* in ritual mode -> show CAVIAR button (to caviar) */
+    icon.innerHTML = '<use href="#ico-roe"/>';
+    label.textContent = "Красная икра";
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.getElementById("modeToggle").addEventListener("click", function(){ applyMode(ui.mode==="caviar" ? "ritual" : "caviar"); });
+document.getElementById("crossToRit").addEventListener("click", function(){ applyMode("ritual"); });
+document.getElementById("crossToCav").addEventListener("click", function(){ applyMode("caviar"); });
+
+/* ---------- role / entry ---------- */
+function setRole(r){
+  ui.role = r;
+  document.body.setAttribute("data-role", r);
+  document.getElementById("entry").classList.add("hide");
+  if(r==="owner"){ renderOwner(); toast("Кабинет владельца открыт 👑"); }
+  window.scrollTo({top:0});
+}
+document.getElementById("enterCav").addEventListener("click", function(){ setRole("client"); applyMode("caviar"); });
+document.getElementById("enterRit").addEventListener("click", function(){ setRole("client"); applyMode("ritual"); });
+document.getElementById("enterOwner").addEventListener("click", function(){ setRole("owner"); });
+document.getElementById("exitOwner").addEventListener("click", function(){
+  ui.role="client"; document.body.setAttribute("data-role","client");
+  document.getElementById("entry").classList.remove("hide"); window.scrollTo({top:0});
+});
+
+/* ---------- caviar ---------- */
+function renderCaviar(){
+  document.getElementById("heroPrice").textContent = fmt(S.price) + " ₽";
+  var b = document.getElementById("stockBadge"), t = document.getElementById("stockText"), btn = document.getElementById("cavSubmit");
+  if(S.stockKg === null || S.stockKg === undefined || S.stockKg === ""){
+    b.classList.add("wait"); t.textContent = "Остаток уточняется — завтра к 18:00";
+    btn.textContent = "Оставить заявку на завтра к 18:00";
+  } else {
+    b.classList.remove("wait");
+    t.textContent = "В наличии: " + S.stockKg + " кг · можно заказать сейчас";
+    btn.textContent = "Заказать красную икру";
+  }
+  renderTotal();
+}
+function renderTotal(){ document.getElementById("totalPrice").textContent = fmt(Math.round(S.price * ui.kg)) + " ₽"; }
+document.getElementById("qtyRow").addEventListener("click", function(e){
+  var btn = e.target.closest(".qty"); if(!btn) return;
+  ui.kg = parseFloat(btn.getAttribute("data-kg"));
+  var all = document.querySelectorAll("#qtyRow .qty");
+  for(var i=0;i<all.length;i++) all[i].classList.toggle("on", all[i]===btn);
+  renderTotal();
+});
+function validPhone(v){ return v.replace(/\D/g,"").length >= 10; }
+document.getElementById("cavForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("cavName").value.trim();
+  var phone = document.getElementById("cavPhone").value.trim();
+  var comment = document.getElementById("cavComment").value.trim();
+  if(!name){ toast("Подскажите, как к вам обращаться 🙏"); return; }
+  if(!validPhone(phone)){ toast("Проверьте номер телефона 📞"); return; }
+  S.orders.unshift({id:Date.now(), ts:Date.now(), type:"caviar", kg:ui.kg, sum:Math.round(S.price*ui.kg), name:name, phone:phone, comment:comment, status:"new"});
+  save();
+  e.target.reset();
+  ui.kg = 1;
+  var all = document.querySelectorAll("#qtyRow .qty");
+  for(var i=0;i<all.length;i++) all[i].classList.toggle("on", all[i].getAttribute("data-kg")==="1");
+  renderTotal();
+  toast("🍣 Заявка принята! Аина перезвонит и подтвердит остаток.");
+  renderOrdersCount();
+});
+
+/* ---------- ritual ---------- */
+function renderServices(){
+  var g = document.getElementById("svcGrid"), sel = document.getElementById("ritService");
+  g.innerHTML = ""; sel.innerHTML = "";
+  S.services.forEach(function(svc, i){
+    var d = document.createElement("div"); d.className = "svc";
+    d.innerHTML = '<div class="ic">' + esc(svc.icon||"🕊️") + '</div><h3>' + esc(svc.name) + '</h3><p>' + esc(svc.desc) + '</p><button type="button">Заказать →</button>';
+    d.querySelector("button").addEventListener("click", function(){ sel.value = String(i); document.getElementById("ritComment").focus(); document.getElementById("ritForm").scrollIntoView({behavior:"smooth", block:"center"}); });
+    g.appendChild(d);
+    var o = document.createElement("option"); o.value = String(i); o.textContent = svc.name; sel.appendChild(o);
+  });
+}
+document.getElementById("ritForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("ritName").value.trim();
+  var phone = document.getElementById("ritPhone").value.trim();
+  var comment = document.getElementById("ritComment").value.trim();
+  var svc = S.services[parseInt(document.getElementById("ritService").value,10)];
+  if(!name){ toast("Подскажите, как к вам обращаться 🙏"); return; }
+  if(!validPhone(phone)){ toast("Проверьте номер телефона 📞"); return; }
+  S.orders.unshift({id:Date.now(), ts:Date.now(), type:"ritual", service: svc ? svc.name : "—", name:name, phone:phone, comment:comment, status:"new"});
+  save();
+  e.target.reset();
+  toast("🕊️ Заявка принята. Аина свяжется с вами в ближайшее время.");
+  renderOrdersCount();
+});
+
+/* ---------- contacts ---------- */
+function renderContacts(){
+  var box = document.getElementById("ritContacts");
+  var digits = String(S.phone||"").replace(/\D/g,"");
+  var html = "";
+  if(digits) html += '<a class="cbtn call" href="tel:+' + digits + '">📞 Позвонить Аине</a>';
+  if(digits) html += '<a class="cbtn wa" href="https://wa.me/' + digits + '" target="_blank" rel="noopener">💬 WhatsApp</a>';
+  if(S.tg){ var tg = String(S.tg).replace(/^@/,""); html += '<a class="cbtn tg" href="https://t.me/' + esc(tg) + '" target="_blank" rel="noopener">✈️ Telegram</a>'; }
+  box.innerHTML = html || '<p class="sub">Контакты добавит владелец в кабинете.</p>';
+  document.getElementById("siteFooter").innerHTML =
+    "Аина · Воронеж — красная икра форели и ритуальные услуги<br>Семейное дело: икра с братом, ритуальные услуги — всей семьёй.<br><span style='opacity:.7'>Демо-МВП · заявки временно хранятся в браузере</span>";
+}
+
+/* ---------- owner ---------- */
+function renderOwner(){
+  document.getElementById("opPrice").value = S.price;
+  document.getElementById("opStock").value = (S.stockKg===null||S.stockKg===undefined) ? "" : S.stockKg;
+  document.getElementById("opPhone").value = S.phone || "";
+  document.getElementById("opTg").value = S.tg || "";
+  renderOpServices();
+  renderOrders();
+}
+document.getElementById("opSave").addEventListener("click", function(){
+  var price = parseFloat(document.getElementById("opPrice").value);
+  var stock = document.getElementById("opStock").value.trim();
+  if(isNaN(price) || price < 0){ toast("Проверьте цену 🍣"); return; }
+  S.price = price;
+  S.stockKg = stock === "" ? null : parseFloat(stock);
+  S.phone = document.getElementById("opPhone").value.replace(/\D/g,"");
+  S.tg = document.getElementById("opTg").value.trim();
+  save(); renderCaviar(); renderContacts();
+  toast("Настройки сохранены ✅");
+});
+function renderOpServices(){
+  var box = document.getElementById("opSvcList"); box.innerHTML = "";
+  S.services.forEach(function(svc, i){
+    var row = document.createElement("div"); row.className = "svc-row";
+    row.innerHTML = "<span>" + esc(svc.icon||"") + "</span><span><b>" + esc(svc.name) + "</b></span>";
+    var del = document.createElement("button"); del.type = "button"; del.textContent = "✕"; del.title = "Удалить услугу";
+    del.addEventListener("click", function(){ S.services.splice(i,1); save(); renderServices(); renderOpServices(); toast("Услуга удалена"); });
+    row.appendChild(del); box.appendChild(row);
+  });
+}
+document.getElementById("opSvcAdd").addEventListener("click", function(){
+  var name = document.getElementById("opSvcName").value.trim();
+  var desc = document.getElementById("opSvcDesc").value.trim();
+  var icon = document.getElementById("opSvcIcon").value.trim() || "🕊️";
+  if(!name){ toast("Укажите название услуги"); return; }
+  S.services.push({icon:icon, name:name, desc:desc});
+  save(); renderServices(); renderOpServices();
+  document.getElementById("opSvcName").value = ""; document.getElementById("opSvcDesc").value = ""; document.getElementById("opSvcIcon").value = "";
+  toast("Услуга добавлена ✅");
+});
+function stBadge(st){ return st==="done" ? '<span class="badge st-done">Готово</span>' : (st==="work" ? '<span class="badge st-work">В работе</span>' : '<span class="badge st-new">Новая</span>'); }
+function renderOrdersCount(){
+  var el = document.getElementById("ordersCount");
+  var n = S.orders.filter(function(o){return o.status==="new";}).length;
+  el.textContent = S.orders.length ? ("· всего " + S.orders.length + ", новых " + n) : "";
+}
+function renderOrders(){
+  renderOrdersCount();
+  var box = document.getElementById("ordersList");
+  if(!S.orders.length){ box.innerHTML = '<p class="sub" style="margin-top:10px">Заявок пока нет.</p>'; return; }
+  box.innerHTML = "";
+  S.orders.forEach(function(o){
+    var d = document.createElement("div"); d.className = "order";
+    var when = new Date(o.ts).toLocaleString("ru-RU");
+    var head = o.type==="caviar"
+      ? '<span class="badge cav">🍣 Икра</span> ' + stBadge(o.status) + '<div><p><b>' + esc(o.name) + '</b> · ' + esc(o.phone) + '</p><p>' + o.kg + ' кг · ' + fmt(o.sum) + ' ₽</p>'
+      : '<span class="badge rit">🕊️ Ритуал</span> ' + stBadge(o.status) + '<div><p><b>' + esc(o.name) + '</b> · ' + esc(o.phone) + '</p><p>' + esc(o.service||"") + '</p>';
+    d.innerHTML = '<div class="oh">' + head + '<button type="button" class="del" title="Удалить">✕</button></div>' +
+      (o.comment ? '<p>💬 ' + esc(o.comment) + '</p>' : '') +
+      '<p class="meta">' + when + '</p>' +
+      '<select><option value="new"' + (o.status==="new"?" selected":"") + '>Новая</option><option value="work"' + (o.status==="work"?" selected":"") + '>В работе</option><option value="done"' + (o.status==="done"?" selected":"") + '>Готово</option></select>';
+    d.querySelector("select").addEventListener("change", function(ev){ o.status = ev.target.value; save(); renderOrders(); });
+    d.querySelector(".del").addEventListener("click", function(){ S.orders = S.orders.filter(function(x){return x.id!==o.id;}); save(); renderOrders(); });
+    box.appendChild(d);
+  });
+}
+
+/* ---------- init ---------- */
+renderCaviar();
+renderServices();
+renderContacts();
+renderOrdersCount();
+applyMode("caviar");
+setTimeout(function(){ document.getElementById("splash").classList.add("hide"); }, 1100);
+</script>
+</body>
+</html>
